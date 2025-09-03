@@ -1,0 +1,40 @@
+#github section.
+# for any question contact alexey_krylov3@epam.com
+# This file is used to configure the GitHub API connection and analysis parameters.
+# GITHUB_API_URL is the base URL for the GitHub API. For server version, use https://YOUR_DOMAIN/api/v3 , for cloud  https://api.github.com
+GITHUB_API_URL=https://api.github.com
+GITHUB_API_TOKEN=
+# GITHUB_ORG_NAME is the name of the GitHub organization to analyze.
+# If not defined, the script will not analyze any organization. Example: MYXXXNAME
+GITHUB_ORG_NAME=
+# GITHUB_START_DATE=2022-07-01 # Start date for the analysis Format: YYYY-MM-DD
+GITHUB_START_DATE=2024-07-01
+GITHUB_END_DATE=2025-06-30 
+# GITHUB_REPOS defines the repositories to analyze.
+# If not defined, all repositories in the organization will be analyzed.
+# If you want to analyze only specific repositories, you can define them here separated by commas.
+# Example: GITHUB_REPOS=repo1,repo2,repo3,dhl-ewf
+GITHUB_REPOS=all
+# GITHUB_BRANCHES defines the branches to analyze.
+# If not defined, all branches will be analyzed.
+# If you want to analyze only specific branches, you can define them here separated by commas.
+# Example: GITHUB_BRANCHES=main,develop
+GITHUB_BRANCHES=repo1, repo2
+# GITHUB_CONCURRENCY_LIMIT defines the maximum number of concurrent requests to GitHub API.
+# This is to avoid hitting GitHub API rate limits. Default value is 1.
+GITHUB_CONCURRENCY_LIMIT=1
+# GITHUB_START_CR_CALC_LOGIC  defines how Code Review (CR) is calculated. It impacts Code Review Lead time and # of commits calculation for Acceptance Rate.
+# Options: 
+# 'after_ready_for_review' - Code Review started after 'Ready for Review flag', it is defined once PR moved from 'Draft' to 'Ready for Review'.
+# 'after_pr_creation' - Code Review started after PR creation date/time.
+# 'after_first_comment' - Code Review started after the first comment on the PR.
+# Default value is 'after_ready_for_review'.
+GITHUB_START_CR_CALC_LOGIC=after_ready_for_review
+# resource plan section. Make sure that Resource Plan you provide during script execution has similar structure as the resource plan atttached. 
+# During script execution, the following columns are used. Make sure sheet has 
+# 1. column D with github logins used by your team members, named 'Git_login'
+# 2. column J with team name, named 'Team'
+# Sheet Info must have columns with 
+# 1. epam account name for ex DHL
+# 2. epam project code, for example DHL-EWF
+RESOURCE_PLAN_FILE='resource plan and info.xlsx'
